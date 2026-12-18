@@ -1,3 +1,17 @@
+Ground Zero 2.16 to 2.17
+- Fix a rare crash after savegame load caused by a missing field in the
+  savegame replacement tables. (by vampirefrog)
+- Fix monsters getting confused by Tesla Coils, caused by a spelling
+  error in the target selection. (by Niehztog)
+- Fix the DF_NO_SPHERES deathmatch flag (flag 0x00100000) not working.
+  (by Niehztog)
+- Brain, Chick, Flipper, Infantry and Parasite now use all available
+  sounds. These sounds where shipped with the game and even precached
+  but not used. (by BjossiAlfreds)
+- Type safety for the savegame system. (by BjossiAlfreds)
+- A lot of smaller bug fixes, code cleanups and robustness improvements.
+  (by 0lvin, BjossiAlfreds and David Carlier)
+
 Ground Zero 2.15 to 2.16
 - Fix crash in Tag DM game when respawning after death. (by
   BjossiAlfreds)
