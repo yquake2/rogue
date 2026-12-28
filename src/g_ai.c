@@ -139,7 +139,7 @@ ai_stand(edict_t *self, float dist)
 				self->monsterinfo.blind_fire_delay = 0;
 			}
 			/* check retval to make sure we're not blindfiring */
-			else if (!retval)
+			else if (!retval && coop->value)
 			{
 				FindTarget(self);
 				return;
@@ -614,14 +614,16 @@ FindTarget(edict_t *self)
 	{
 		client = level.disguise_violator;
 	}
-	else if (level.sound_entity_framenum >= (level.framenum - 1))
+	else if (level.sound_entity_framenum >= (level.framenum - 1) &&
+		!(self->monsterinfo.aiflags & AI_STAND_GROUND))
 	{
 		client = level.sound_entity;
 		heardit = true;
 	}
 	else if (!(self->enemy) &&
 			 (level.sound2_entity_framenum >= (level.framenum - 1)) &&
-			 !(self->spawnflags & 1))
+			 !(self->spawnflags & 1) &&
+			 !(self->monsterinfo.aiflags & AI_STAND_GROUND))
 	{
 		client = level.sound2_entity;
 		heardit = true;
